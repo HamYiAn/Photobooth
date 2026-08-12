@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photobooth Retro Indonesia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="flag">🇮🇩</div>
+    <h1>PHOTOBOOTH</h1>
+    <p>Retro Indonesia • Kamera live + countdown + efek film lama</p>
+  </header>
+
+  <section class="booth">
+    <div class="camera-wrap" id="cameraWrap">
+      <video id="video" autoplay playsinline></video>
+      <div class="retro-overlay"></div>
+      <div id="countdown" class="countdown hidden"></div>
+      <div id="flash" class="flash"></div>
+      <div class="camera-label">LIVE CAMERA</div>
+      <div id="photoNumber" class="photo-number">Foto 1 / 4</div>
+    </div>
+
+    <div class="controls">
+      <label>Frame
+        <select id="frame">
+          <option value="classic">Classic</option>
+          <option value="polaroid">Polaroid</option>
+          <option value="merah">Merah Putih</option>
+          <option value="poster">Poster Klasik</option>
+          <option value="koran">Koran Lama</option>
+          <option value="film">Film 50-an</option>
+          <option value="vintage">Vintage Cream</option>
+          <option value="stamp">Stamp</option>
+        </select>
+      </label>
+
+      <label>Filter
+        <select id="filter">
+          <option value="normal">Normal</option>
+          <option value="bw">Hitam Putih</option>
+          <option value="sepia">Sepia</option>
+          <option value="oldfilm">Film Lama</option>
+          <option value="faded">Faded</option>
+          <option value="redwhite">Merah Putih Retro</option>
+        </select>
+      </label>
+
+      <label>Jumlah Foto
+        <select id="photoCount">
+          <option value="3">3 Foto</option>
+          <option value="4" selected>4 Foto</option>
+          <option value="5">5 Foto</option>
+        </select>
+      </label>
+
+      <button id="startBtn">📷 Mulai Foto</button>
+      <button id="retakeBtn" class="secondary" disabled>↩ Retake</button>
+      <button id="nextBtn" class="next" disabled>Next ➜</button>
+      <button id="resetBtn" class="secondary">↻ Reset</button>
+    </div>
+
+    <p id="status">Live camera siap. Klik "Mulai Foto".</p>
+  </section>
+
+  <section class="preview-section">
+    <h2>Foto Sementara</h2>
+    <div id="previewGrid" class="preview-grid"></div>
+  </section>
+
+  <section class="result">
+    <h2>Hasil Photostrip</h2>
+    <canvas id="resultCanvas"></canvas>
+    <div class="result-actions">
+      <button id="downloadBtn" disabled>⬇️ Download</button>
+    </div>
+  </section>
+
+  <canvas id="photoCanvas" hidden></canvas>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
